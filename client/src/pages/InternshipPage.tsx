@@ -18,7 +18,7 @@ export default function InternshipPage() {
     const fetchRecommendations = async () => {
       if (!formData.education) return
       try {
-        const res = await fetch("http://localhost:3000/api/v1/internship/recommend", {
+        const res = await fetch("https://prototype-smoky-gamma.vercel.app/api/v1/internship/recommend", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData),
@@ -35,14 +35,14 @@ export default function InternshipPage() {
   }, [formData])
 
   return (
-    <div className="p-6 flex gap-6 min-h-screen">
+    <div className="p-6 lg:flex gap-6 min-h-screen">
       {/* Form - left */}
-      <div className="w-1/3">
+      <div className="lg:w-1/3 ">
         <UserForm formData={formData} setFormData={setFormData} />
       </div>
 
       {/* Recommendations - right */}
-      <div className="w-2/3">
+      <div className="lg:w-2/3">
         <InternshipList internships={recommendations} />
       </div>
     </div>
